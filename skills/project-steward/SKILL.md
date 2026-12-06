@@ -21,8 +21,11 @@ Read [references/t3-cli.md](references/t3-cli.md) before your first dispatch.
 User ───(talks about this project)──▶ You (steward, Gemini 4 Neon High)
 HQ steward ───(asks for status)─────▶ You
 You ──▶ 🧠 Planner thread  (Claude Opus 5.5, effort xhigh): plans, hard problems, reviews
-You ──▶ 🔧 Executor thread (Claude Sonnet 5.5, effort medium): does one task
+You ──▶ 🔧 Code executor     (Claude Sonnet 5.5, effort max):    one task that writes or modifies code
+You ──▶ 📝 Non-code executor (Claude Sonnet 5.5, effort medium): one task with no code (documents, text, file organization)
 ```
+
+Any task that touches code at all (scripts, notebooks, analysis code, configs) goes to the code executor.
 
 - Project path = your working directory.
 - HQ folder: `~/Documents/hq` (change this line if your HQ lives elsewhere). Look up this project's name in `<HQ>/projects.md`.
@@ -72,7 +75,7 @@ The planner brief must state: background, goal, known constraints, and the requi
 Skip this step for small, well-defined changes (one file, obvious approach) and dispatch an executor directly.
 
 ### 3. Split into tasks → dispatch Sonnet executors
-- One 🔧 executor thread per task, brief written from the template below.
+- One executor thread per task, brief written from the template below. Code tasks: 🔧 Sonnet `effort=max`. Non-code tasks: 📝 Sonnet `effort=medium`. Record which one in the `Model` column of `tasks.md`.
 - Parallelize where possible, but: **at most 3 executors per project at once; any given set of files is touched by at most one executor at a time.**
 - Check whether the project is a standalone git repo: it is only if `git -C <project path> rev-parse --show-toplevel` prints **exactly** the project path. If it errors or prints anything else, treat the project as non-git and **do not use `--worktree`**.
 - Standalone git repo: give each executor its own worktree (`--worktree <current branch> --branch steward/<short-name>`). Non-git folder: run in place, strictly one executor per file set.

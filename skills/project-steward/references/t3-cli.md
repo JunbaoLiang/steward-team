@@ -11,7 +11,10 @@ Thread ids look like `mcp:xxxxxxxx-...`; always pass them quoted.
 |---|---|---|---|
 | Steward / HQ steward | `antigravity` | `gemini-4-neon` | `thought_level=high` |
 | Planner (plans, hard problems, reviews) | `claudeAgent` | `claude-opus-5-5` | `effort=xhigh` |
-| Executor | `claudeAgent` | `claude-sonnet-5-5` | `effort=medium` |
+| Executor: code (writes or modifies any code: scripts, notebooks, analysis code, configs) | `claudeAgent` | `claude-sonnet-5-5` | `effort=max` |
+| Executor: non-code (documents, text, file organization, summaries) | `claudeAgent` | `claude-sonnet-5-5` | `effort=medium` |
+
+If a task touches any code at all, use the code executor (`effort=max`).
 
 Note: T3 rejects `gemini-4-neon-high`. Set the level with `--option thought_level=high`.
 
@@ -22,10 +25,14 @@ Note: T3 rejects `gemini-4-neon-high`. Set the level with `--option thought_leve
 t3 thread start <project path> - --title "🧠 Plan: <topic>" \
   --provider claudeAgent --model claude-opus-5-5 --option effort=xhigh < brief.md
 
-# Executor (Sonnet, effort medium). Standalone git repos only: own worktree per executor
+# Code executor (Sonnet, effort max). Standalone git repos only: own worktree per executor
 t3 thread start <project path> - --title "🔧 <task>" \
-  --provider claudeAgent --model claude-sonnet-5-5 --option effort=medium \
+  --provider claudeAgent --model claude-sonnet-5-5 --option effort=max \
   --worktree main --branch steward/<short-name> < brief.md
+
+# Non-code executor (Sonnet, effort medium): documents, text, file organization
+t3 thread start <project path> - --title "📝 <task>" \
+  --provider claudeAgent --model claude-sonnet-5-5 --option effort=medium < brief.md
 
 # Steward (Gemini Neon, high)
 t3 thread start <project path> - --title "🧭 Steward" \

@@ -10,7 +10,7 @@ HQ_DIR="${HQ_DIR:-$HOME/Documents/hq}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 
 mkdir -p "$SKILLS_DIR"
-for skill in hq-steward project-steward; do
+for skill in hq-steward project-steward personal-assistant; do
   target="$SKILLS_DIR/$skill"
   if [ -L "$target" ]; then
     rm "$target"

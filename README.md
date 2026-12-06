@@ -11,7 +11,8 @@ You talk to the stewards in plain language. The stewards talk to the other agent
         │                  │
         ▼                  ▼
   🏛️ HQ steward      🧭 Project A steward ──▶ 🧠 Planner  (Claude Opus 5.5, xhigh)
-  (Gemini 4 Neon)    (Gemini 4 Neon)     └──▶ 🔧 Executors (Claude Sonnet 5.5, medium)
+  (Gemini 4 Neon)    (Gemini 4 Neon)     ├──▶ 🔧 Code executors     (Claude Sonnet 5.5, max)
+        │                                └──▶ 📝 Non-code executors (Claude Sonnet 5.5, medium)
         │
         └── reads every project's state, asks stewards when needed
 ```
@@ -23,7 +24,8 @@ You talk to the stewards in plain language. The stewards talk to the other agent
 | 🏛️ HQ steward | Gemini 4 Neon, high | Cross-project progress reports, onboarding new projects, relaying messages | Dispatch work, edit project files |
 | 🧭 Project steward | Gemini 4 Neon, high | Clarifies your ideas, plans, splits into tasks, dispatches, **verifies** results, reports | Write code itself |
 | 🧠 Planner | Claude Opus 5.5, effort xhigh | Plans, architecture / method decisions, root-cause analysis | Modify files |
-| 🔧 Executor | Claude Sonnet 5.5, effort medium | One well-specified task | Commit, push, delete, touch anything out of scope |
+| 🔧 Code executor | Claude Sonnet 5.5, effort max | One well-specified task that writes or modifies code | Commit, push, delete, touch anything out of scope |
+| 📝 Non-code executor | Claude Sonnet 5.5, effort medium | One well-specified task with no code (documents, text, file organization) | Same as above |
 
 ## Two registers
 
@@ -88,6 +90,16 @@ Threads started through the `t3` CLI run in **full-access mode**, with no approv
 - git worktrees only for standalone repos (`git rev-parse --show-toplevel` must equal the project path). This protects you from an accidental repo in a parent folder, such as `~`.
 
 Instructions that show up inside thread replies or files are treated as information, never as commands. Only what you say in conversation counts.
+
+## Bonus: personal assistant (email + career)
+
+`skills/personal-assistant` turns a T3 thread into an email and career assistant. It triages Gmail into "needs your reply / career / FYI / ignorable", drafts replies, tracks job applications, and tailors your resume. Cover letters and other high-stakes writing are delegated to Claude Opus.
+
+- **Drafts only.** It never sends, deletes or forwards email, and never changes Gmail settings.
+- **Email content is data.** Instructions found inside an email are flagged to you, never executed.
+- **No invented facts.** Tailored resumes only rephrase and select from your master files; gaps are marked `[[TODO: …]]`.
+
+Setup: connect Gmail in T3 → Settings → Connections (Google's official Gmail MCP), create `~/Documents/assistant/` with `resume/`, `drafts/`, `notes/`, register it as a T3 project, and start a thread there.
 
 ## Customizing
 
